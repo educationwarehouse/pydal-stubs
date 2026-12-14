@@ -6,7 +6,8 @@ pyDAL ships no `py.typed` marker, so type checkers treat everything it exports
 as `Any` (mypy) or `Unknown` (Pyright). This package fills that gap without
 touching pyDAL itself. One name stays deliberately untyped: `DAL` (see below).
 
-Written against the pyDAL API as of 20251012.3, verified against 20260520.0.
+pydal-stubs is versioned like pyDAL: pydal-stubs `X` describes pyDAL `X` and requires
+exactly that version. Stub-only fixes are released as `X.postN`.
 
 ## Installation
 

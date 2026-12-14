@@ -26,12 +26,13 @@ classifiers = [
 
 # This is a *partial* stub package: modules without a .pyi here fall back to
 # pyDAL's own source, so the runtime package has to be installed alongside it.
-dependencies = ["pydal>=20251012.3"]
+# pydal-stubs versions follow pyDAL's: each release describes exactly one pyDAL release.
+dependencies = ["pydal==20251012.3"]
 
 [project.urls]
-Homepage = "https://github.com/robinvandernoord/pydal-stubs"
-Issues = "https://github.com/robinvandernoord/pydal-stubs/issues"
-Source = "https://github.com/robinvandernoord/pydal-stubs"
+Homepage = "https://github.com/educationwarehouse/pydal-stubs"
+Issues = "https://github.com/educationwarehouse/pydal-stubs/issues"
+Source = "https://github.com/educationwarehouse/pydal-stubs"
 
 [tool.uv.build-backend]
 # PEP 561 requires the directory to be named "<package>-stubs" verbatim, which is

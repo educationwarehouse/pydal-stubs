@@ -2,6 +2,11 @@
 
 <!-- next-version-placeholder -->
 
+## v20260519.1 (2026-12-14)
+
+### Build
+* pin pydal==20260519.1 (stub changes: add missing TABLE_ARGS to pydal.base)
+
 ## v20260313.1 (2026-12-14)
 
 ### Build

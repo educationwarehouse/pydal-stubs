@@ -27,7 +27,7 @@ classifiers = [
 # This is a *partial* stub package: modules without a .pyi here fall back to
 # pyDAL's own source, so the runtime package has to be installed alongside it.
 # pydal-stubs versions follow pyDAL's: each release describes exactly one pyDAL release.
-dependencies = ["pydal==20251012.3"]
+dependencies = ["pydal==20251018.1"]
 
 [project.urls]
 Homepage = "https://github.com/educationwarehouse/pydal-stubs"

@@ -78,6 +78,7 @@ feat = "Feature{s}"
 fix = "Fix{es}"
 perf = "Performance"
 docs = "Documentation"
+build = "Build"
 
 [tool.vommit.pypi]
 enabled = true

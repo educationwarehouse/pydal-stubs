@@ -2,6 +2,16 @@
 
 <!-- next-version-placeholder -->
 
+## v20251012.3 (2026-12-14)
+
+
+Re-release of 0.2.0, starting the switch to pyDAL's versioning: pydal-stubs `vX.y`
+describes pyDAL `vX.y` and requires exactly that version (`pydal==vX.y`). Stub-only
+fixes are released as `vX.y.postN`. The stubs themselves are unchanged from 0.2.0.
+
+### Fixes
+- Project URLs now point to `educationwarehouse/pydal-stubs`.
+
 ## v0.2.0 (2026-09-21)
 
 ### Feature

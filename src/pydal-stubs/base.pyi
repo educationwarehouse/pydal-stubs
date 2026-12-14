@@ -22,6 +22,9 @@ from .objects import Table as _Table
 
 def hashlib_md5(s: str) -> _Hash: ...
 
+# keyword arguments `DAL.define_table` accepts; anything else raises SyntaxError
+TABLE_ARGS: set[str]
+
 class MetaDAL(type):
     """
     Metaclass of `DAL`; it recycles instances per `db_uid`.

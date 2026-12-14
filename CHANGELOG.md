@@ -2,6 +2,11 @@
 
 <!-- next-version-placeholder -->
 
+## v20260118.1 (2026-12-14)
+
+### Build
+* pin pydal==20260118.1 (no API changes)
+
 ## v20260110.1 (2026-12-14)
 
 ### Build

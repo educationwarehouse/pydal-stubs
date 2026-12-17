@@ -2,6 +2,11 @@
 
 <!-- next-version-placeholder -->
 
+## v20261107.0 (2026-12-17)
+
+### Build
+* pin pydal==20261107.0 (stub changes: add QueryParseError, DialectOp, Set.subselect and pydal.__all__)
+
 ## v20260520.0 (2026-12-14)
 
 ### Build

@@ -72,9 +72,9 @@ class MyDAL(_PyDAL): ...
 
 | Module | Contents |
 | --- | --- |
-| `pydal` | `DAL` (gradual alias), `Field`, `SQLCustomType`, `QueryBuilder`, geo helpers, `__version__` |
+| `pydal` | `DAL` (gradual alias), `Field`, `SQLCustomType`, `QueryBuilder`, `QueryParseError`, geo helpers, `__version__` |
 | `pydal.base` | `DALBase` (nominal surface), `DAL` (gradual alias), `MetaDAL`, ... |
-| `pydal.objects` | `Row`, `Table`, `Query`, `Set`, `Rows`, `Expression`, `Field`, ... |
+| `pydal.objects` | `Row`, `Table`, `Query`, `Set`, `Rows`, `Expression`, `Field`, `DialectOp`, ... |
 | `pydal.helpers.classes` | `Reference`, `SQLALL`, `RecordOperator`, `DatabaseStoredFile`, ... |
 | `pydal.validators` | `Validator`, `ValidationError`, all `IS_*` validators, `CRYPT`, ... |
 | `pydal._globals` | `DEFAULT`, `IDENTITY`, `OR`, `AND`, ... |
@@ -83,12 +83,13 @@ class MyDAL(_PyDAL): ...
 
 This is a **partial** stub package (`py.typed` contains `partial`), so the
 runtime `pydal` package must be installed alongside it (hence the hard
-dependency on `pydal>=20251012.3`).
+dependency on the matching `pydal` release).
 
-- **Unstubbed modules** (`pydal.migrator`, `pydal.drivers`, `pydal.adapters.*`,
-  `pydal.dialects.*`, ...) fall back to pyDAL's own source. Subpackages without
-  a stub directory still trigger mypy's `import-untyped` or Pyright's
-  `reportMissingTypeStubs`; silence those per-module if you import them.
+- **Unstubbed modules** (`pydal.migrator`, `pydal.drivers`, `pydal.backend_base`,
+  `pydal.backends.*`, `pydal.compilers.*`, `pydal.ast`, `pydal.querybuilder`,
+  ...) fall back to pyDAL's own source. Subpackages without a stub directory
+  still trigger mypy's `import-untyped` or Pyright's `reportMissingTypeStubs`;
+  silence those per-module if you import them.
 - **Typos are not caught**: `Table.__getattr__` returns `Field` for *any*
   name, matching runtime behavior. On `DAL`-typed values nothing is checked at
   all, since `DAL` is `Any` (see above).
@@ -97,9 +98,9 @@ dependency on `pydal>=20251012.3`).
 - **Rows are not generic**: `Rows` yields `Row` and `Row` attribute access is
   `Any`. Per-table row types belong to an ORM layer such as
   [TypeDAL](https://github.com/trialandsuccess/TypeDAL).
-- **Adapter internals** (`_adapter`, dialect/driver machinery) are typed as
-  `Any`, and `**kwargs`-driven APIs accept `Any` (pyDAL validates them at
-  runtime).
+- **Adapter internals** (`_adapter`, dialect/driver machinery, the `pydal.ast`
+  node returned by `Set.subselect`) are typed as `Any`, and `**kwargs`-driven
+  APIs accept `Any` (pyDAL validates them at runtime).
 - Installing these stubs can surface new errors in code that relied on pyDAL
   being untyped, e.g. `TYPE_CHECKING`-only shims of pyDAL classes or container
   subclasses with Liskov-violating element types.

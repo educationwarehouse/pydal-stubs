@@ -2,6 +2,11 @@
 
 <!-- next-version-placeholder -->
 
+## v20261107.0.post1 (2026-12-17)
+
+### Fix
+* keep the class type through Dispatcher.register_for (dialects were typed as plain type)
+
 ## v20261107.0 (2026-12-17)
 
 ### Build

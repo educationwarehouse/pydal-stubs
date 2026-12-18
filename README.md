@@ -15,7 +15,7 @@ exactly that version. Stub-only fixes are released as `X.postN`.
 pip install pydal-stubs
 ```
 
-Nothing needs to be imported or configured; mypy and Pyright discover the
+Nothing needs to be imported or configured; mypy, Pyright and ty discover the
 `pydal-stubs` directory automatically, per PEP 561. The stubs contain no
 runtime code.
 
@@ -28,10 +28,11 @@ its real types:
 ```python
 from pydal.objects import Field, Query, Table
 
+
 def example(table: Table) -> None:
-    field: Field = table.some_field      # Table.__getattr__ -> Field
-    same: Field = table["some_field"]    # Table.__getitem__ -> Field
-    q: Query = table.name == "Ada"       # comparisons build queries, not bools
+    field: Field = table.some_field  # Table.__getattr__ -> Field
+    same: Field = table["some_field"]  # Table.__getitem__ -> Field
+    q: Query = table.name == "Ada"  # comparisons build queries, not bools
 ```
 
 ## Why `DAL` is `Any`
@@ -58,6 +59,7 @@ if t.TYPE_CHECKING:
     from pydal.base import DALBase as _PyDAL
 else:
     _PyDAL = pydal.DAL
+
 
 class MyDAL(_PyDAL): ...
 ```
@@ -104,6 +106,17 @@ dependency on the matching `pydal` release).
 - Installing these stubs can surface new errors in code that relied on pyDAL
   being untyped, e.g. `TYPE_CHECKING`-only shims of pyDAL classes or container
   subclasses with Liskov-violating element types.
+
+## Development
+
+```bash
+uv venv venv
+uv pip install -e '.[dev]'
+edwh fmt    # ruff: import sorting + formatting
+edwh lint   # ruff check + ty check
+```
+
+Releases are made with `vommit`.
 
 ## License
 

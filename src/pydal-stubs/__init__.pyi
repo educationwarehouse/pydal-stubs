@@ -9,11 +9,11 @@ __version__: str
 __all__ = [
     "DAL",
     "Field",
-    "SQLCustomType",
     "QueryBuilder",
     "QueryParseError",
+    "SQLCustomType",
+    "__version__",
     "geoLine",
     "geoPoint",
     "geoPolygon",
-    "__version__",
 ]

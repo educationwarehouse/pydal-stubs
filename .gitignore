@@ -6,5 +6,6 @@ build/
 venv*
 .mypy_cache/
 .pyright/
+.ruff_cache/
 uv.lock
 

@@ -1,7 +1,8 @@
 import logging
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from contextlib import AbstractContextManager
 from hashlib import _Hash
-from typing import Any, Callable, Iterable, Iterator, Literal, Mapping, Self, Sequence, TypeAlias, overload
+from typing import Any, Literal, Self, TypeAlias, overload
 
 from .helpers.classes import (
     BasicStorage,
@@ -9,16 +10,18 @@ from .helpers.classes import (
     Serializable,
     SQLCallableList,
 )
-from .objects import Field as Field
-from .objects import Field as _Field
-from .objects import Query as Query
-from .objects import Row as Row
-from .objects import Row as _Row
-from .objects import Rows as Rows
-from .objects import Rows as _Rows
-from .objects import Set as Set
-from .objects import Table as Table
-from .objects import Table as _Table
+from .objects import (
+    Field as Field,
+    Field as _Field,
+    Query as Query,
+    Row as Row,
+    Row as _Row,
+    Rows as Rows,
+    Rows as _Rows,
+    Set as Set,
+    Table as Table,
+    Table as _Table,
+)
 
 def hashlib_md5(s: str) -> _Hash: ...
 
@@ -143,13 +146,11 @@ class DALBase(Serializable, BasicStorage, metaclass=MetaDAL):
         nested_select: bool = ...,
     ) -> Any: ...
     def define_table(self, tablename: str, *fields: _Field | _Table | str, **kwargs: Any) -> _Table: ...
-    def lazy_define_table(
-        self, tablename: str, *fields: _Field | _Table | str, **kwargs: Any
-    ) -> _Table: ...
+    def lazy_define_table(self, tablename: str, *fields: _Field | _Table | str, **kwargs: Any) -> _Table: ...
     def as_dict(self, flat: bool = ..., sanitize: bool = ...) -> dict[str, Any]: ...
     def __contains__(self, tablename: str) -> bool: ...
     # pyDAL iterates the defined tables, not the mapping keys `BasicStorage` yields.
-    def __iter__(self) -> Iterator[_Table]: ...  # type: ignore[override]
+    def __iter__(self) -> Iterator[_Table]: ...  # type: ignore[override]  # ty: ignore[incompatible-method-override]
     # Unknown attributes are the database's tables; see also `__getitem__`.
     def __getattr__(self, key: str) -> _Table: ...
     def __getitem__(self, key: str) -> _Table: ...
